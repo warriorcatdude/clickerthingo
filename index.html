@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<title>warriorcatdude.org - clicker thingo</title>
+		<link rel="stylesheet" href="styles.css">
+	</head>
+	<body>
+
+		<h1 class="center-text">warriorcatdude.org</h1>
+		
+		<a href="index.html">
+			<button type="home">home</button>
+		</a>
+		<br>
+		<button id=resetbutton>reset clicks here!</button>
+		
+		<p>this is my cool site</p>
+	    <br>
+	    <h3 id=clickcount>clicks: 0</h3>
+    
+		<button id=clickerbutton>click me lol</button>
+		<br>
+		<p id=astack></p>
+
+		<script>
+		let clicks = 0;
+		const button = document.getElementById("clickerbutton");
+		const resetbutton = document.getElementById("resetbutton");
+		const counter = document.getElementById("clickcount");
+		const nolifecounter = document.getElementById("astack");
+		let ach;
+		
+		clicks = localStorage.getItem("clickamount");
+		ach = localStorage.getItem("achievments");
+		counter.textContent = `clicks: ${clicks}`
+		nolifecounter.textContent = ach
+		
+		button.addEventListener("click", () => {
+			clicks++;
+			console.log(clicks)
+			counter.textContent = `clicks: ${clicks}`
+
+			if (clicks == 10) {				
+				nolifecounter.textContent += "10 clicks! - yay, you did 10! | ";	
+			};
+
+			if (clicks == 50) {				
+				nolifecounter.textContent += "50 clicks! - wow. why did you do this? | ";	
+			};
+
+			if (clicks == 100) {				
+				nolifecounter.textContent += "100 clicks! - ok, i dont have time to make more achievments so you can stop now. | ";	
+			};
+
+			if (clicks == 250) {				
+				nolifecounter.textContent += "250 clicks! - why? maybe stop now. | ";	
+			};
+
+			if (clicks == 500) {				
+				nolifecounter.textContent += "500 clicks! - you will NEVER. GET. AN. AUTO. CLICK. | ";	
+			};
+
+			localStorage.setItem("clickamount", clicks)
+			localStorage.setItem("achievments", nolifecounter.textContent)
+		});
+
+		resetbutton.addEventListener("click", () => {
+			clicks = 0;
+			console.log(clicks)
+			counter.textContent = `clicks: ${clicks}`
+			nolifecounter.textContent = ""
+			localStorage.clear();
+		});
+
+		
+		</script>
+
+	</body>
+
+</html>
